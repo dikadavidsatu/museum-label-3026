@@ -7,6 +7,8 @@ year-3026 gallery would print beside an ordinary 2026 household object.
 
 import os
 
+OUT_FILE = os.path.join("/output", "entry.txt")
+
 ENTRY = (
     "Remote control, 2026: a black slab of numbered rubber buttons with "
     "which a household commanded its television from the sofa, its "
@@ -15,11 +17,18 @@ ENTRY = (
 )
 
 
+def check_entry():
+    """The placard must be exactly one non-empty sentence of museum copy."""
+    if not ENTRY or not ENTRY.endswith("."):
+        raise ValueError("museum label must be one complete sentence")
+
+
 def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    check_entry()
+    os.makedirs(os.path.dirname(OUT_FILE), exist_ok=True)
+    with open(OUT_FILE, "w", encoding="utf-8") as f:
         f.write(ENTRY)
-    print(f"Wrote {len(ENTRY)} characters to /output/entry.txt")
+    print(f"Wrote {len(ENTRY)} characters to {OUT_FILE}")
 
 
 if __name__ == "__main__":
